@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Varshil!</title>
+<style>
+body{
+    margin:0; padding:0; overflow:hidden;
+    background:linear-gradient(#ffe6ff,#e6f7ff);
+    font-family:'Poppins',sans-serif; text-align:center;
+}
+
+/* Start Screen */
+#startScreen{
+    position:absolute; top:0; left:0; width:100%; height:100vh;
+    display:flex; justify-content:center; align-items:center; flex-direction:column;
+    background:linear-gradient(135deg,#ffb3da,#b3e5ff);
+}
+.start-btn{
+    background:#ff4da6; color:white; font-size:20px; padding:12px 28px;
+    border:none; border-radius:12px; margin-top:12px; cursor:pointer;
+}
+
+/* Card */
+#card{
+    opacity:0; transform:scale(0.5);
+    transition:1s; width:80%; max-width:450px; margin:80px auto;
+    background:white; padding:25px; border-radius:25px;
+    box-shadow:0px 0px 25px rgba(0,0,0,0.2);
+}
+h1{color:#ff4da6; font-size:34px;}
+.name{color:#ff2e85; font-size:26px; font-weight:bold;}
+p{font-size:18px; color:#444;}
+
+/* Hearts rain */
+.heart{
+    position:fixed; color:#ff4da6; font-size:24px;
+    animation:heartFloat linear infinite;
+}
+@keyframes heartFloat{
+    from{transform:translateY(-10vh);}
+    to{transform:translateY(110vh);}
+}
+
+/* Balloons */
+.balloon{
+    position:absolute; width:55px; height:75px;
+    background:#ff99c8; border-radius:50% 50% 45% 45%;
+    animation:float 6s ease-in-out infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    50%{transform:translateY(30vh);}
+    100%{transform:translateY(-20vh);}
+}
+
+/* Confetti */
+.confetti{
+    width:8px; height:12px; position:fixed;
+    animation:fall 3s linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(-10vh) rotate(0deg);}
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<!-- Music -->
+<audio id="bgmusic" loop>
+  <source src="haseen_talwiinder.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Start Screen -->
+<div id="startScreen">
+   <h2>🎉 Happy Birthday Special Card 🎉</h2>
+   <button class="start-btn" onclick="startCard()">Tap to Start</button>
+</div>
+
+<!-- Main Birthday Card -->
+<div id="card">
+  <h1>🎂 Happy Birthday 🎂</h1>
+  <p class="name">Varshil Atm</p>
+  <p>Wishing you a year full of joy, love & beautiful moments 🌸</p>
+  <p>You are special — keep shining bright ✨</p>
+</div>
+
+<script>
+function startCard(){
+   document.getElementById("startScreen").style.display="none";
+   document.getElementById("bgmusic").play();
+
+   let card = document.getElementById("card");
+   setTimeout(()=>{ card.style.opacity="1"; card.style.transform="scale(1)"; },200);
+
+   // Hearts
+   for(let i=0;i<30;i++){
+     let h=document.createElement("div");
+     h.innerHTML="💖"; h.className="heart";
+     h.style.left=Math.random()*100+"vw";
+     h.style.animationDuration=Math.random()*4+3+"s";
+     document.body.appendChild(h);
+   }
+
+   // Balloons
+   for(let i=0;i<10;i++){
+     let b=document.createElement("div");
+     b.className="balloon";
+     b.style.background = ["#ff6fa5","#ffb3da","#9ed5ff","#b29bff"][Math.floor(Math.random()*4)];
+     b.style.left=Math.random()*90+"vw";
+     b.style.animationDelay=(Math.random()*3)+"s";
+     document.body.appendChild(b);
+   }
+
+   // Confetti
+   for(let i=0;i<80;i++){
+     let c=document.createElement("div");
+     c.className="confetti";
+     c.style.background=["#ff4da6","#4da6ff","#ffd700","#8cff66"][Math.floor(Math.random()*4)];
+     c.style.left=Math.random()*100+"vw";
+     c.style.animationDuration=(Math.random()*2+2)+"s";
+     document.body.appendChild(c);
+   }
+}
+</script>
+</body>
+</html>
